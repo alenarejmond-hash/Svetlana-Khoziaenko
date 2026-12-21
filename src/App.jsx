@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
 import { 
   Globe, Star, UserCircle2, Diamond, Crown,
   QrCode, Share2, Copy, X, Check,
@@ -1431,15 +1432,12 @@ const App = () => {
         
         {/* Динамический QR код (Офлайн) */}
         <div className="bg-white p-4 rounded-3xl mb-6 shadow-[0_0_40px_rgba(255,255,255,0.15)] flex items-center justify-center min-h-[212px]">
-          <img 
-            src="/qr.png" 
-            alt="QR Code" 
-            className="w-[180px] h-[180px] object-contain rounded-lg"
-            onError={(e) => {
-              // Фолбек: если картинку забыли добавить в папку public, загружаем из интернета
-              e.target.onerror = null; 
-              e.target.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=0&data=https://svetlana.appsea.ru";
-            }}
+          <QRCodeSVG
+            value="https://svetlana.appsea.ru"
+            size={180}
+            bgColor="#ffffff"
+            fgColor="#000000"
+            level="M"
           />
         </div>
 
