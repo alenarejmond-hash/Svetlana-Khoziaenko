@@ -48,7 +48,7 @@ const CONTENT = {
       profile: {
         title: 'Обо мне',
         // Пример использования \n\n для абзацев:
-        desc: 'Меня зовут Светлана Хозяенко.\nЯ - организатор трансформационных туров для женщин и цифровой психолог из Москвы.\n\n Помогаю женщинам поверить в себя и увидеть свою ценность.'
+        desc: 'Меня зовут Светлана Хозяенко.\nЯ - организатор туров для женщин, цифровой психолог и ведущая трансформационной игры "ФИНАНСЫ" из Москвы.\n\nПомогаю женщинам поверить в себя и увидеть свою ценность.'
       },
       nano: {
         title: 'Полная консультация',
@@ -56,7 +56,7 @@ const CONTENT = {
         // Пример использования \n для красивого списка:
         desc: 'Что узнаете о себе?\n\n• Число сознания, что хочет ваша душа\n• Число действия, как вы действуете\n• Карма\n• Предназначение\n• Реализация\n• Трансформация\n•  Энергия имени\n•  Энергия вашего личного года',
         priceLabel: 'СТОИМОСТЬ',
-        price: '15 999 ₽',
+        price: '15 900 ₽',
         oldPrice: '20 000 ₽'
       },
       pro: {
@@ -64,7 +64,7 @@ const CONTENT = {
         duration: '45 минут',
         desc: 'Подсказка направления самореализации.\n\nВы узнаете, в какой сфере вам лучше всего раскрывать свои природные способности и таланты.',
         priceLabel: 'СТОИМОСТЬ',
-        price: '7 799 ₽',
+        price: '7 800 ₽',
         oldPrice: '10 000 ₽'
       },
       ultra: {
@@ -72,25 +72,36 @@ const CONTENT = {
         duration: '1,5 часа',
         desc: 'Разбор энергии отношений, чтобы лучше понять себя и своего партнёра.\n\nИндивидуальный подход к выстраиванию гармоничного союза.',
         priceLabel: 'СТОИМОСТЬ',
-        price: '11 499 ₽',
+        price: '12 500 ₽',
         oldPrice: '15 000 ₽'
       },
       calendar: {
-        title: 'Календарь успеха 2026',
+        title: 'Календарь успеха 2027',
         desc: 'Позволяет грамотно построить стратегию на каждый день, месяц и год в целом.\n\nВы сможете достичь успеха в любой сфере, легко получать желаемое и изменить свою жизнь!',
         priceLabel: 'СТОИМОСТЬ',
-        price: '3 399 ₽',
+        price: '5 100 ₽',
         actionText: 'ЗАКАЗАТЬ',
-        actionLink: 'https://t.me/lanahozuaenko?text=Привет, Светлана! Хочу заказать Календарь успеха 2026'
+        actionLink: 'https://t.me/lanahozuaenko?text=Привет, Светлана! Хочу заказать Календарь успеха 2027'
       },
       mentoring: {
         title: 'Личное сопровождение',
         duration: '1 месяц',
         desc: 'Индивидуальное сопровождение и глубокая работа с вашими запросами.',
         priceLabel: 'СТОИМОСТЬ',
-        price: '100 599 ₽',
+        price: '100 500 ₽',
         actionText: 'ЗАПИСАТЬСЯ',
         actionLink: 'https://t.me/lanahozuaenko?text=Привет, Светлана! Хочу записаться на личное сопровождение.'
+      },
+      game: {
+        title: 'Игра «ФИНАНСЫ»',
+        desc: 'Трансформационная игра "ФИНАНСЫ" помогает выйти за рамки привычного мышления, расширить взгляд на деньги и собственные возможности.',
+        formatsLabel: 'ФОРМАТЫ УЧАСТИЯ',
+        formats: [
+          { label: 'В группе', price: '3 300 ₽' },
+          { label: 'Индивидуально', price: '5 100 ₽' }
+        ],
+        actionText: 'ЗАПИСАТЬСЯ НА ИГРУ',
+        actionLink: 'https://t.me/lanahozuaenko?text=Привет, Светлана! Хочу записаться на трансформационную игру "ФИНАНСЫ"'
       },
       tech: {
         title: 'Туры для женщин',
@@ -109,14 +120,14 @@ const CONTENT = {
       ]
     },
     ui: {
-      shareTitle: 'Поделиться визиткой',
+      shareTitle: 'Поделиться цифровым профилем',
       shareDesc: 'Дайте отсканировать QR-код или отправьте ссылку напрямую.',
-      shareText: 'Привет! Вот моя визитка с контактами:',
+      shareText: 'Привет! Вот мой цифровой профиль с контактами:',
       copy: 'Копировать',
       copied: 'Скопировано!',
       send: 'Отправить',
       installTitle: 'Установить приложение',
-      installDesc: 'Добавьте визитку на экран «Домой», чтобы открывать её в один клик без браузера.',
+      installDesc: 'Добавьте цифровой профиль на экран «Домой», чтобы открывать его в один клик без браузера.',
       installStep1_1: 'Нажмите кнопку ',
       installStep1_2: '«Поделиться»',
       installStep1_3: 'в меню браузера (обычно внизу).',
@@ -124,7 +135,7 @@ const CONTENT = {
       installStep2_2: '«На экран "Домой"»',
       installStep2_3: 'в появившемся списке.',
       done: 'Готово',
-      saveContact: 'Сохранено с цифровой визитки'
+      saveContact: 'Сохранено с цифрового профиля'
     }
   },
 
@@ -415,9 +426,9 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
         <div className="relative z-10 flex flex-col h-full justify-between">
           <div className="flex justify-between items-start">
-            <div className="bg-black/40 backdrop-blur-md px-[clamp(0.75rem,3.5cqw,1rem)] py-[clamp(0.375rem,1.8cqw,0.5rem)] rounded-full border border-emerald-400/40 flex items-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
-              <Crown className="w-[clamp(0.875rem,3.8cqw,1rem)] h-[clamp(0.875rem,3.8cqw,1rem)] text-emerald-400" />
-              <span className="text-[clamp(0.625rem,2.8cqw,0.75rem)] font-serif tracking-widest uppercase text-emerald-200/90">{CONTENT[lang].creator.badge}</span>
+            <div className="bg-black/40 backdrop-blur-md px-[clamp(0.55rem,2.6cqw,0.8rem)] py-[clamp(0.25rem,1.2cqw,0.375rem)] rounded-full border border-emerald-400/40 flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+              <Crown className="w-[clamp(0.7rem,3cqw,0.85rem)] h-[clamp(0.7rem,3cqw,0.85rem)] text-emerald-400" />
+              <span className="text-[clamp(0.5rem,2.2cqw,0.625rem)] font-serif tracking-widest uppercase text-emerald-200/90">{CONTENT[lang].creator.badge}</span>
             </div>
             <Compass className="w-[clamp(1.6rem,7.5cqw,2.1rem)] h-[clamp(1.6rem,7.5cqw,2.1rem)] text-emerald-300/60 drop-shadow-[0_0_10px_rgba(6,78,59,0.5)]" />
           </div>
@@ -474,13 +485,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
         {/* === ЛЕВАЯ ПАНЕЛЬ (DOCK) === */}
         <div 
-          className="relative z-50 flex flex-col items-center justify-between bg-[#021a12]/90 sm:backdrop-blur-xl py-[clamp(0.5rem,2.4cqw,0.75rem)] px-[clamp(0.35rem,1.5cqw,0.5rem)] rounded-[2rem] border border-emerald-500/30 shadow-[0_10px_40px_rgba(6,78,59,0.5)] w-[clamp(2.85rem,12.5cqw,3.5rem)] shrink-0 no-tilt cursor-default"
+          className="relative z-50 flex flex-col items-center justify-between bg-[#021a12]/90 sm:backdrop-blur-xl py-[clamp(0.55rem,2.4cqw,0.85rem)] px-[clamp(0.3rem,1.4cqw,0.45rem)] rounded-[2rem] border border-emerald-500/30 shadow-[0_10px_40px_rgba(6,78,59,0.5)] w-[clamp(2.75rem,12cqw,3.35rem)] shrink-0 no-tilt cursor-default"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Световой шар */}
           <div className="absolute left-1/2 -translate-x-1/2 w-6 h-6 bg-emerald-500/40 rounded-full blur-[6px] shadow-[0_0_15px_rgba(16,185,129,0.6)] pointer-events-none z-0" style={{ animation: 'scan-vertical 4s ease-in-out infinite' }}></div>
 
-          <div className="flex flex-col gap-[clamp(0.2rem,1.2cqw,0.5rem)] w-full items-center relative z-10">
+          <div className="flex flex-col gap-[clamp(0.24rem,1.25cqw,0.44rem)] w-full items-center relative z-10">
             {[
               { id: 'profile', icon: UserCircle2 },
               { id: 'nano', icon: Brain },
@@ -488,13 +499,14 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
               { id: 'ultra', icon: Heart },
               { id: 'calendar', icon: CalendarDays },
               { id: 'mentoring', icon: Award, special: 'gold' }, // Отмечено золотым стилем и новой иконкой!
+              { id: 'game', icon: Diamond },
               { id: 'tech', icon: Plane },
               { id: 'lead', icon: Gift },
             ].map((item) => {
               const isGold = item.special === 'gold';
               const activeBg = isGold 
-                ? 'bg-gradient-to-br from-yellow-600 to-yellow-400 text-white shadow-[0_0_15px_rgba(234,179,8,0.5)] scale-110' 
-                : 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_0_15px_rgba(16,185,129,0.5)] scale-110';
+                ? 'bg-gradient-to-br from-yellow-600 to-yellow-400 text-white shadow-[0_0_15px_rgba(234,179,8,0.5)] scale-105' 
+                : 'bg-gradient-to-br from-emerald-600 to-emerald-400 text-white shadow-[0_0_15px_rgba(16,185,129,0.5)] scale-105';
               const inactiveBg = isGold 
                 ? 'text-yellow-500/70 hover:text-yellow-300 hover:bg-yellow-900/30' 
                 : 'text-emerald-400/60 hover:text-emerald-200 hover:bg-emerald-900/40';
@@ -503,21 +515,21 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <button 
                   key={item.id}
                   onClick={() => setView(item.id)}
-                  className={`relative p-[clamp(0.35rem,1.7cqw,0.6rem)] rounded-full transition-all duration-300 flex items-center justify-center w-full ${view === item.id ? activeBg : inactiveBg}`}
+                  className={`relative w-[clamp(1.8rem,8.4cqw,2.2rem)] aspect-square rounded-full transition-all duration-300 flex items-center justify-center shrink-0 ${view === item.id ? activeBg : inactiveBg}`}
                 >
-                  <item.icon className="w-[clamp(1rem,4.5cqw,1.25rem)] h-[clamp(1rem,4.5cqw,1.25rem)]" />
+                  <item.icon className="w-[clamp(0.95rem,4.2cqw,1.15rem)] h-[clamp(0.95rem,4.2cqw,1.15rem)]" />
                 </button>
               );
             })}
           </div>
           
-          <div className="w-full flex flex-col items-center gap-2 relative z-10 mt-1">
+          <div className="w-full flex flex-col items-center gap-[clamp(0.35rem,1.6cqw,0.55rem)] relative z-10 mt-[clamp(0.35rem,1.6cqw,0.55rem)] shrink-0">
             <div className="w-5 h-[1px] bg-emerald-900/60"></div>
             <button 
               onClick={() => setView('reviews')}
-              className={`p-[clamp(0.35rem,1.7cqw,0.6rem)] w-full rounded-full transition-all duration-300 flex items-center justify-center ${view === 'reviews' ? 'bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.6)] scale-110' : 'text-emerald-400/60 hover:text-emerald-200 hover:bg-emerald-900/40'}`}
+              className={`w-[clamp(1.8rem,8.4cqw,2.2rem)] aspect-square rounded-full transition-all duration-300 flex items-center justify-center shrink-0 ${view === 'reviews' ? 'bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.6)] scale-105' : 'text-emerald-400/60 hover:text-emerald-200 hover:bg-emerald-900/40'}`}
             >
-              <Star className="w-[clamp(1rem,4.5cqw,1.25rem)] h-[clamp(1rem,4.5cqw,1.25rem)]" />
+              <Star className="w-[clamp(0.95rem,4.2cqw,1.15rem)] h-[clamp(0.95rem,4.2cqw,1.15rem)]" />
             </button>
           </div>
         </div>
@@ -694,7 +706,37 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
               </div>
             </div>
 
-            {/* 7. ТУРЫ ДЛЯ ЖЕНЩИН */}
+            {/* 7. ИГРА «ФИНАНСЫ» */}
+            <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'game' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
+              <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
+                <Diamond className="w-4 h-4 text-emerald-300" />
+              </div>
+              <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
+                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.game.title}</h3>
+              </div>
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+                  {CONTENT[lang].views.game.desc}
+                </p>
+                <div className="pt-2.5 border-t border-emerald-500/20 flex flex-col gap-1.5 shrink-0">
+                  {CONTENT[lang].views.game.formats.map((format) => (
+                    <div
+                      key={format.label}
+                      className="flex items-center justify-between gap-2"
+                    >
+                      <span className="text-[8px] sm:text-[9px] text-emerald-200/60 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">
+                        {format.label}
+                      </span>
+                      <span className="text-[10px] sm:text-xs font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] tabular-nums whitespace-nowrap">
+                        {format.price}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 8. ТУРЫ ДЛЯ ЖЕНЩИН */}
             <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'tech' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
               <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <Plane className="w-4 h-4 text-emerald-300" />
@@ -720,7 +762,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
               </div>
             </div>
 
-            {/* 8. ЛИД-МАГНИТ (SECRET OFFER) */}
+            {/* 9. ЛИД-МАГНИТ (SECRET OFFER) */}
             <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'lead' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
               <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <Gift className="w-4 h-4 text-emerald-300 animate-bounce" />
@@ -740,7 +782,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
               </button>
             </div>
 
-            {/* 9. ОТЗЫВЫ */}
+            {/* 10. ОТЗЫВЫ */}
             <div className={`absolute inset-0 flex flex-col pt-2 transition-all duration-500 ease-in-out ${view === 'reviews' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
               <div className="flex items-center gap-3 mb-3 shrink-0">
                 <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center shadow-[0_0_15px_rgba(6,78,59,0.3)]">
@@ -946,6 +988,17 @@ const App = () => {
   const handlePointerMove = (e) => {
     // Блокируем наклон, если карточка прямо сейчас переворачивается
     if (isFlippingRef.current || !cardRef.current) return;
+
+    // На оборотной стороне фиксируем карточку ровно, без 3D-наклона и блика
+    if (isFlipped) {
+      if (tiltRafRef.current) {
+        cancelAnimationFrame(tiltRafRef.current);
+        tiltRafRef.current = null;
+      }
+      setRotate({ x: 0, y: 0 });
+      setGlare(prev => ({ ...prev, opacity: 0 }));
+      return;
+    }
 
     // ФИКС СКРОЛЛА: Сбрасываем наклон, если пользователь в данный момент листает контент
     if (isScrollingRef.current) {
@@ -1231,7 +1284,7 @@ const App = () => {
   };
 
   return (
-    <div translate="no" className="notranslate fixed inset-0 w-full h-full bg-neutral-950 flex flex-col font-sans select-none transition-all duration-500 overflow-hidden justify-center items-center px-3 pt-10 pb-16 sm:px-8 sm:pt-12 sm:pb-20">
+    <div translate="no" className="notranslate fixed inset-0 w-full h-full bg-neutral-950 flex flex-col font-sans select-none transition-all duration-500 overflow-hidden justify-center items-center px-3 pt-10 pb-[4.75rem] sm:px-8 sm:pt-12 sm:pb-20">
       {/* Вставляем глобальные стили */}
       <style>{globalStyles}</style>
 
@@ -1252,7 +1305,7 @@ const App = () => {
       {/* ТУТ МОЖНО ПОМЕНЯТЬ ЦВЕТ НАДПИСИ НАВЕРХУ: сейчас текст почти прозрачный (text-white/10).
           Если нужно поярче, поменяй класс text-white/10 на text-white/30 или text-emerald-500/50 */}
       <a 
-        href="https://appseapro.com" 
+        href="https://appsea.ru" 
         target="_blank" 
         rel="noreferrer" 
         className="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-50 text-white/10 hover:text-emerald-400 text-[8px] sm:text-[9.5px] font-sans font-medium uppercase tracking-[0.2em] sm:tracking-[0.25em] transition-colors duration-500 whitespace-nowrap pointer-events-auto"
@@ -1266,8 +1319,8 @@ const App = () => {
       >
         <div 
           ref={cardRef}
-          className="relative z-10 w-full aspect-[1/1.6] sm:aspect-[1/1.5] cursor-pointer group animate-float touch-none"
-          style={{ perspective: '1500px', maxWidth: 'min(26rem, 94vw, 52dvh)' }}
+          className={`relative z-10 w-full aspect-[1/1.6] sm:aspect-[1/1.5] cursor-pointer group touch-none ${isFlipped ? '' : 'animate-float'}`}
+          style={{ perspective: '1500px', maxWidth: 'min(26rem, 94vw, 47dvh)' }}
           onClick={handleFlip}
           onMouseMove={handlePointerMove}
           onMouseLeave={handlePointerLeave}
@@ -1302,7 +1355,7 @@ const App = () => {
           {/* Обертка для магнитного 3D наклона (следит за мышью/пальцем) */}
           <div
             className="w-full h-full card-preserve-3d transition-transform duration-100 ease-out z-10 relative"
-            style={{ transform: `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg)` }}
+            style={{ transform: isFlipped ? 'rotateX(0deg) rotateY(0deg)' : `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg)` }}
           >
             {/* Сама визитка с анимацией вращения (переворот на 180) */}
             <div 
@@ -1464,7 +1517,7 @@ const App = () => {
               <QrCode className={`w-6 h-6 group-hover:scale-110 transition-transform ${getModalTheme().icon}`} />
             </button>
             
-            <h3 className="text-xl font-bold text-white mb-2 tracking-wide">{CONTENT[lang].ui.shareTitle}</h3>
+            <h3 className="text-[17px] sm:text-[18px] font-medium text-white mb-2 text-center text-balance leading-snug tracking-wide">{CONTENT[lang].ui.shareTitle}</h3>
         <p className="text-sm text-white/60 text-center mb-6 leading-relaxed">{CONTENT[lang].ui.shareDesc}</p>
         
         {/* Динамический QR код (Офлайн) */}
@@ -1524,7 +1577,7 @@ const App = () => {
                </div>
             </div>
 
-            <h3 className="text-xl font-bold text-white mb-2 text-center tracking-wide">{CONTENT[lang].ui.installTitle}</h3>
+            <h3 className="text-[17px] sm:text-[18px] font-medium text-white mb-2 text-center text-balance leading-snug tracking-wide">{CONTENT[lang].ui.installTitle}</h3>
             <p className="text-sm text-white/60 text-center mb-8 leading-relaxed">
               {CONTENT[lang].ui.installDesc}
             </p>
