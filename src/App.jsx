@@ -485,13 +485,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
         {/* === ЛЕВАЯ ПАНЕЛЬ (DOCK) === */}
         <div 
-          className="relative z-50 flex flex-col items-center justify-between bg-[#021a12]/90 sm:backdrop-blur-xl py-[clamp(0.55rem,2.4cqw,0.85rem)] px-[clamp(0.3rem,1.4cqw,0.45rem)] rounded-[2rem] border border-emerald-500/30 shadow-[0_10px_40px_rgba(6,78,59,0.5)] w-[clamp(2.75rem,12cqw,3.35rem)] shrink-0 no-tilt cursor-default"
+          className="relative z-50 flex flex-col items-center justify-between bg-[#021a12]/90 sm:backdrop-blur-xl py-[clamp(0.55rem,2.4cqw,0.85rem)] px-[clamp(0.3rem,1.4cqw,0.45rem)] rounded-[2rem] border border-emerald-500/30 shadow-[0_10px_40px_rgba(6,78,59,0.5)] w-[clamp(2.9rem,13cqw,3.55rem)] shrink-0 no-tilt cursor-default"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Световой шар */}
           <div className="absolute left-1/2 -translate-x-1/2 w-6 h-6 bg-emerald-500/40 rounded-full blur-[6px] shadow-[0_0_15px_rgba(16,185,129,0.6)] pointer-events-none z-0" style={{ animation: 'scan-vertical 4s ease-in-out infinite' }}></div>
 
-          <div className="flex flex-col gap-[clamp(0.24rem,1.25cqw,0.44rem)] w-full items-center relative z-10">
+          <div className="flex flex-col gap-[clamp(0.26rem,1.45cqw,0.48rem)] w-full items-center relative z-10">
             {[
               { id: 'profile', icon: UserCircle2 },
               { id: 'nano', icon: Brain },
@@ -515,9 +515,9 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <button 
                   key={item.id}
                   onClick={() => setView(item.id)}
-                  className={`relative w-[clamp(1.8rem,8.4cqw,2.2rem)] aspect-square rounded-full transition-all duration-300 flex items-center justify-center shrink-0 ${view === item.id ? activeBg : inactiveBg}`}
+                  className={`relative w-[clamp(2rem,9.4cqw,2.45rem)] aspect-square rounded-full transition-all duration-300 flex items-center justify-center shrink-0 ${view === item.id ? activeBg : inactiveBg}`}
                 >
-                  <item.icon className="w-[clamp(0.95rem,4.2cqw,1.15rem)] h-[clamp(0.95rem,4.2cqw,1.15rem)]" />
+                  <item.icon className="w-[clamp(1.1rem,5cqw,1.32rem)] h-[clamp(1.1rem,5cqw,1.32rem)]" />
                 </button>
               );
             })}
@@ -527,9 +527,9 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
             <div className="w-5 h-[1px] bg-emerald-900/60"></div>
             <button 
               onClick={() => setView('reviews')}
-              className={`w-[clamp(1.8rem,8.4cqw,2.2rem)] aspect-square rounded-full transition-all duration-300 flex items-center justify-center shrink-0 ${view === 'reviews' ? 'bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.6)] scale-105' : 'text-emerald-400/60 hover:text-emerald-200 hover:bg-emerald-900/40'}`}
+              className={`w-[clamp(2rem,9.4cqw,2.45rem)] aspect-square rounded-full transition-all duration-300 flex items-center justify-center shrink-0 ${view === 'reviews' ? 'bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.6)] scale-105' : 'text-emerald-400/60 hover:text-emerald-200 hover:bg-emerald-900/40'}`}
             >
-              <Star className="w-[clamp(0.95rem,4.2cqw,1.15rem)] h-[clamp(0.95rem,4.2cqw,1.15rem)]" />
+              <Star className="w-[clamp(1.1rem,5cqw,1.32rem)] h-[clamp(1.1rem,5cqw,1.32rem)]" />
             </button>
           </div>
         </div>
@@ -560,12 +560,12 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
             {/* 1. ФИЛОСОФИЯ */}
             <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'profile' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
-              <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
+              <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <UserCircle2 className="w-4 h-4 text-emerald-300" />
               </div>
-              <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider mb-2.5">{CONTENT[lang].views.profile.title}</h3>
+              <h3 className="text-[clamp(1.12rem,5.8cqw,1.45rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider mb-2.5">{CONTENT[lang].views.profile.title}</h3>
               <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)]">
-                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+                <p className="font-serif text-[clamp(0.78rem,3.65cqw,0.94rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.profile.desc}
                 </p>
               </div>
@@ -577,11 +577,11 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
             {/* 2. ТАРИФ NANO */}
             <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'nano' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
-              <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
+              <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <Brain className="w-4 h-4 text-emerald-300" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.nano.title}</h3>
+                <h3 className="text-[clamp(1.12rem,5.8cqw,1.45rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.nano.title}</h3>
                 {/* БЕЙДЖ ВРЕМЕНИ ТЕПЕРЬ ПОД ЗАГОЛОВКОМ */}
                 {CONTENT[lang].views.nano.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-emerald-300 bg-emerald-900/50 border border-emerald-400/30 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(6,78,59,0.5)]">
@@ -590,13 +590,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 )}
               </div>
               <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+                <p className="font-serif text-[clamp(0.78rem,3.65cqw,0.94rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.nano.desc}
                 </p>
                 <div className="pt-2.5 border-t border-emerald-500/20 flex items-center justify-between shrink-0">
-                   <span className="text-[8px] sm:text-[9px] text-emerald-200/50 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">{CONTENT[lang].views.nano.priceLabel}</span>
+                   <span className="text-[clamp(0.56rem,2.5cqw,0.68rem)] text-emerald-200/50 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">{CONTENT[lang].views.nano.priceLabel}</span>
                    <div className="flex items-center gap-2 overflow-hidden">
-                     <span className="text-[10px] sm:text-xs font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] whitespace-nowrap">{CONTENT[lang].views.nano.price}</span>
+                     <span className="text-[clamp(0.76rem,3.5cqw,0.92rem)] font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] whitespace-nowrap">{CONTENT[lang].views.nano.price}</span>
                    </div>
                 </div>
               </div>
@@ -604,11 +604,11 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
             {/* 3. ТАРИФ PRO */}
             <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'pro' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
-              <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
+              <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <Zap className="w-4 h-4 text-emerald-300" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.pro.title}</h3>
+                <h3 className="text-[clamp(1.12rem,5.8cqw,1.45rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.pro.title}</h3>
                 {CONTENT[lang].views.pro.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-emerald-300 bg-emerald-900/50 border border-emerald-400/30 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(6,78,59,0.5)]">
                     {CONTENT[lang].views.pro.duration}
@@ -616,13 +616,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 )}
               </div>
               <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+                <p className="font-serif text-[clamp(0.78rem,3.65cqw,0.94rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.pro.desc}
                 </p>
                 <div className="pt-2.5 border-t border-emerald-500/20 flex items-center justify-between shrink-0">
-                   <span className="text-[8px] sm:text-[9px] text-emerald-200/50 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">{CONTENT[lang].views.pro.priceLabel}</span>
+                   <span className="text-[clamp(0.56rem,2.5cqw,0.68rem)] text-emerald-200/50 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">{CONTENT[lang].views.pro.priceLabel}</span>
                    <div className="flex items-center gap-2 overflow-hidden">
-                     <span className="text-[10px] sm:text-xs font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] whitespace-nowrap">{CONTENT[lang].views.pro.price}</span>
+                     <span className="text-[clamp(0.76rem,3.5cqw,0.92rem)] font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] whitespace-nowrap">{CONTENT[lang].views.pro.price}</span>
                    </div>
                 </div>
               </div>
@@ -630,11 +630,11 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
             {/* 4. ТАРИФ ULTRA */}
             <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'ultra' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
-              <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
+              <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <Heart className="w-4 h-4 text-emerald-300" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.ultra.title}</h3>
+                <h3 className="text-[clamp(1.12rem,5.8cqw,1.45rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.ultra.title}</h3>
                 {CONTENT[lang].views.ultra.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-emerald-300 bg-emerald-900/50 border border-emerald-400/30 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(6,78,59,0.5)]">
                     {CONTENT[lang].views.ultra.duration}
@@ -642,13 +642,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 )}
               </div>
               <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+                <p className="font-serif text-[clamp(0.78rem,3.65cqw,0.94rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.ultra.desc}
                 </p>
                 <div className="pt-2.5 border-t border-emerald-500/20 flex items-center justify-between shrink-0">
-                   <span className="text-[8px] sm:text-[9px] text-emerald-200/50 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">{CONTENT[lang].views.ultra.priceLabel}</span>
+                   <span className="text-[clamp(0.56rem,2.5cqw,0.68rem)] text-emerald-200/50 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">{CONTENT[lang].views.ultra.priceLabel}</span>
                    <div className="flex items-center gap-2 overflow-hidden">
-                     <span className="text-[10px] sm:text-xs font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] whitespace-nowrap">{CONTENT[lang].views.ultra.price}</span>
+                     <span className="text-[clamp(0.76rem,3.5cqw,0.92rem)] font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] whitespace-nowrap">{CONTENT[lang].views.ultra.price}</span>
                    </div>
                 </div>
               </div>
@@ -656,11 +656,11 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
             {/* 5. КАЛЕНДАРЬ УСПЕХА */}
             <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'calendar' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
-              <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
+              <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <CalendarDays className="w-4 h-4 text-emerald-300" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.calendar.title}</h3>
+                <h3 className="text-[clamp(1.12rem,5.8cqw,1.45rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.calendar.title}</h3>
                 {CONTENT[lang].views.calendar.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-emerald-300 bg-emerald-900/50 border border-emerald-400/30 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(6,78,59,0.5)]">
                     {CONTENT[lang].views.calendar.duration}
@@ -668,13 +668,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 )}
               </div>
               <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+                <p className="font-serif text-[clamp(0.78rem,3.65cqw,0.94rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.calendar.desc}
                 </p>
                 <div className="pt-2.5 border-t border-emerald-500/20 flex items-center justify-between shrink-0">
-                   <span className="text-[8px] sm:text-[9px] text-emerald-200/50 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">{CONTENT[lang].views.calendar.priceLabel}</span>
+                   <span className="text-[clamp(0.56rem,2.5cqw,0.68rem)] text-emerald-200/50 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">{CONTENT[lang].views.calendar.priceLabel}</span>
                    <div className="flex items-center gap-2 overflow-hidden">
-                     <span className="text-[10px] sm:text-xs font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] whitespace-nowrap">{CONTENT[lang].views.calendar.price}</span>
+                     <span className="text-[clamp(0.76rem,3.5cqw,0.92rem)] font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] whitespace-nowrap">{CONTENT[lang].views.calendar.price}</span>
                    </div>
                 </div>
               </div>
@@ -682,11 +682,11 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
             {/* 6. СОПРОВОЖДЕНИЕ (ЗОЛОТАЯ VIP ВЕРСИЯ) */}
             <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'mentoring' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
-              <div className="w-8 h-8 rounded-full bg-yellow-900/20 border border-yellow-500/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(234,179,8,0.2)] shrink-0">
+              <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-yellow-900/20 border border-yellow-500/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(234,179,8,0.2)] shrink-0">
                 <Award className="w-4 h-4 text-yellow-400" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-yellow-100 tracking-wider">{CONTENT[lang].views.mentoring.title}</h3>
+                <h3 className="text-[clamp(1.12rem,5.8cqw,1.45rem)] leading-tight font-serif font-light text-yellow-100 tracking-wider">{CONTENT[lang].views.mentoring.title}</h3>
                 {CONTENT[lang].views.mentoring.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-yellow-300 bg-yellow-900/40 border border-yellow-500/40 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(234,179,8,0.3)]">
                     {CONTENT[lang].views.mentoring.duration}
@@ -694,13 +694,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 )}
               </div>
               <div className="bg-gradient-to-br from-black/60 to-yellow-950/30 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-yellow-500/30 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-yellow-100/80 leading-relaxed whitespace-pre-line">
+                <p className="font-serif text-[clamp(0.78rem,3.65cqw,0.94rem)] text-yellow-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.mentoring.desc}
                 </p>
                 <div className="pt-2.5 border-t border-yellow-500/20 flex items-center justify-between shrink-0">
                    <span className="text-[8px] sm:text-[9px] text-yellow-200/50 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">{CONTENT[lang].views.mentoring.priceLabel}</span>
                    <div className="flex items-center gap-2 overflow-hidden">
-                     <span className="text-[10px] sm:text-xs font-bold text-yellow-400 drop-shadow-[0_0_8px_rgba(234,179,8,0.4)] whitespace-nowrap">{CONTENT[lang].views.mentoring.price}</span>
+                     <span className="text-[clamp(0.76rem,3.5cqw,0.92rem)] font-bold text-yellow-400 drop-shadow-[0_0_8px_rgba(234,179,8,0.4)] whitespace-nowrap">{CONTENT[lang].views.mentoring.price}</span>
                    </div>
                 </div>
               </div>
@@ -708,14 +708,14 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
             {/* 7. ИГРА «ФИНАНСЫ» */}
             <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'game' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
-              <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
+              <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <Diamond className="w-4 h-4 text-emerald-300" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.game.title}</h3>
+                <h3 className="text-[clamp(1.12rem,5.8cqw,1.45rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.game.title}</h3>
               </div>
               <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+                <p className="font-serif text-[clamp(0.78rem,3.65cqw,0.94rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.game.desc}
                 </p>
                 <div className="pt-2.5 border-t border-emerald-500/20 flex flex-col gap-1.5 shrink-0">
@@ -724,10 +724,10 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                       key={format.label}
                       className="flex items-center justify-between gap-2"
                     >
-                      <span className="text-[8px] sm:text-[9px] text-emerald-200/60 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">
+                      <span className="text-[clamp(0.56rem,2.5cqw,0.68rem)] text-emerald-200/60 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">
                         {format.label}
                       </span>
-                      <span className="text-[10px] sm:text-xs font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] tabular-nums whitespace-nowrap">
+                      <span className="text-[clamp(0.76rem,3.5cqw,0.92rem)] font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] tabular-nums whitespace-nowrap">
                         {format.price}
                       </span>
                     </div>
@@ -738,11 +738,11 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
             {/* 8. ТУРЫ ДЛЯ ЖЕНЩИН */}
             <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'tech' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
-              <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
+              <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <Plane className="w-4 h-4 text-emerald-300" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.tech.title}</h3>
+                <h3 className="text-[clamp(1.12rem,5.8cqw,1.45rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.tech.title}</h3>
                 {CONTENT[lang].views.tech.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-emerald-300 bg-emerald-900/50 border border-emerald-400/30 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(6,78,59,0.5)]">
                     {CONTENT[lang].views.tech.duration}
@@ -750,13 +750,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 )}
               </div>
               <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+                <p className="font-serif text-[clamp(0.78rem,3.65cqw,0.94rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.tech.desc}
                 </p>
                 <div className="pt-2.5 border-t border-emerald-500/20 flex items-center justify-between shrink-0">
-                   <span className="text-[8px] sm:text-[9px] text-emerald-200/50 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">{CONTENT[lang].views.tech.priceLabel}</span>
+                   <span className="text-[clamp(0.56rem,2.5cqw,0.68rem)] text-emerald-200/50 uppercase tracking-normal sm:tracking-widest shrink-0 mr-1">{CONTENT[lang].views.tech.priceLabel}</span>
                    <div className="flex items-center gap-2 overflow-hidden">
-                     <span className="text-[10px] sm:text-xs font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] whitespace-nowrap">{CONTENT[lang].views.tech.price}</span>
+                     <span className="text-[clamp(0.76rem,3.5cqw,0.92rem)] font-bold text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.4)] whitespace-nowrap">{CONTENT[lang].views.tech.price}</span>
                    </div>
                 </div>
               </div>
@@ -764,12 +764,12 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
             {/* 9. ЛИД-МАГНИТ (SECRET OFFER) */}
             <div className={`absolute inset-0 flex flex-col justify-center transition-all duration-500 ease-in-out ${view === 'lead' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
-              <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
+              <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <Gift className="w-4 h-4 text-emerald-300 animate-bounce" />
               </div>
-              <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider mb-2.5">{CONTENT[lang].leadMagnet.title}</h3>
+              <h3 className="text-[clamp(1.12rem,5.8cqw,1.45rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider mb-2.5">{CONTENT[lang].leadMagnet.title}</h3>
               <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] mb-4">
-                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+                <p className="font-serif text-[clamp(0.78rem,3.65cqw,0.94rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].leadMagnet.description}
                 </p>
               </div>
@@ -785,10 +785,10 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
             {/* 10. ОТЗЫВЫ */}
             <div className={`absolute inset-0 flex flex-col pt-2 transition-all duration-500 ease-in-out ${view === 'reviews' ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'}`}>
               <div className="flex items-center gap-3 mb-3 shrink-0">
-                <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center shadow-[0_0_15px_rgba(6,78,59,0.3)]">
+                <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center shadow-[0_0_15px_rgba(6,78,59,0.3)]">
                   <Star className="w-4 h-4 text-emerald-300" />
                 </div>
-                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.reviewsTitle}</h3>
+                <h3 className="text-[clamp(1.12rem,5.8cqw,1.45rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.reviewsTitle}</h3>
               </div>
               
               <div className="flex-1 overflow-y-auto hide-scrollbar flex flex-col gap-2.5 pb-10 pr-1 mask-image-bottom">
@@ -864,7 +864,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
               className="mt-3 w-full no-tilt cursor-default relative z-20 flex flex-col gap-2 shrink-0"
               onClick={(e) => e.stopPropagation()}
             >
-              <a href={CONTENT[lang].views[view]?.actionLink || CONTENT[lang].creator.actionLink} className="w-full bg-gradient-to-r from-[#064e3b] to-black sm:backdrop-blur-md text-emerald-100 font-serif text-[clamp(0.5rem,2.4cqw,0.65rem)] uppercase tracking-normal sm:tracking-[0.1em] py-[clamp(0.75rem,3.2cqw,1rem)] px-1.5 sm:px-2 rounded-2xl flex items-center justify-center gap-1 sm:gap-1.5 hover:from-[#047857] transition-all shadow-[0_0_25px_rgba(6,78,59,0.3)] border border-emerald-500/40 group active:scale-95 whitespace-nowrap overflow-hidden">
+              <a href={CONTENT[lang].views[view]?.actionLink || CONTENT[lang].creator.actionLink} className="w-full bg-gradient-to-r from-[#064e3b] to-black sm:backdrop-blur-md text-emerald-100 font-serif text-[clamp(0.62rem,2.85cqw,0.75rem)] uppercase tracking-normal sm:tracking-[0.1em] py-[clamp(0.75rem,3.2cqw,1rem)] px-1.5 sm:px-2 rounded-2xl flex items-center justify-center gap-1 sm:gap-1.5 hover:from-[#047857] transition-all shadow-[0_0_25px_rgba(6,78,59,0.3)] border border-emerald-500/40 group active:scale-95 whitespace-nowrap overflow-hidden">
                 <Crown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 group-hover:scale-110 transition-transform shrink-0" />
                 <span className="truncate">{CONTENT[lang].views[view]?.actionText || CONTENT[lang].creator.actionText} &rarr;</span>
               </a>
@@ -1284,7 +1284,7 @@ const App = () => {
   };
 
   return (
-    <div translate="no" className="notranslate fixed inset-0 w-full h-full bg-neutral-950 flex flex-col font-sans select-none transition-all duration-500 overflow-hidden justify-center items-center px-3 pt-10 pb-[4.75rem] sm:px-8 sm:pt-12 sm:pb-20">
+    <div translate="no" className="notranslate fixed inset-0 w-full h-full bg-neutral-950 flex flex-col font-sans select-none transition-all duration-500 overflow-hidden justify-center items-center px-3 pt-6 pb-16 sm:px-8 sm:pt-10 sm:pb-20">
       {/* Вставляем глобальные стили */}
       <style>{globalStyles}</style>
 
@@ -1320,7 +1320,7 @@ const App = () => {
         <div 
           ref={cardRef}
           className={`relative z-10 w-full aspect-[1/1.6] sm:aspect-[1/1.5] cursor-pointer group touch-none ${isFlipped ? '' : 'animate-float'}`}
-          style={{ perspective: '1500px', maxWidth: 'min(26rem, 94vw, 47dvh)' }}
+          style={{ perspective: '1500px', maxWidth: 'min(26rem, 94vw, 52dvh)' }}
           onClick={handleFlip}
           onMouseMove={handlePointerMove}
           onMouseLeave={handlePointerLeave}
@@ -1584,7 +1584,7 @@ const App = () => {
 
             <div className="w-full bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col gap-5 mb-8 shadow-inner">
                <div className="flex items-center gap-4">
-                 <div className="w-8 h-8 rounded-full bg-emerald-900/40 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                 <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-emerald-900/40 border border-emerald-500/30 flex items-center justify-center shrink-0">
                    <Share2 className="w-4 h-4 text-emerald-300" />
                  </div>
                  <p className="text-sm text-white/80 leading-snug">
@@ -1593,7 +1593,7 @@ const App = () => {
                </div>
                <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
                <div className="flex items-center gap-4">
-                 <div className="w-8 h-8 rounded-full bg-emerald-900/40 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                 <div className="w-[clamp(2.1rem,9.2cqw,2.55rem)] h-[clamp(2.1rem,9.2cqw,2.55rem)] rounded-full bg-emerald-900/40 border border-emerald-500/30 flex items-center justify-center shrink-0">
                    <PlusSquare className="w-4 h-4 text-emerald-300" />
                  </div>
                  <p className="text-sm text-white/80 leading-snug">
