@@ -415,31 +415,31 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
         <div className="relative z-10 flex flex-col h-full justify-between">
           <div className="flex justify-between items-start">
-            <div className="bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-emerald-400/40 flex items-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
-              <Crown className="w-4 h-4 text-emerald-400" />
-              <span className="text-xs font-serif tracking-widest uppercase text-emerald-200/90">{CONTENT[lang].creator.badge}</span>
+            <div className="bg-black/40 backdrop-blur-md px-[clamp(0.75rem,3.5cqw,1rem)] py-[clamp(0.375rem,1.8cqw,0.5rem)] rounded-full border border-emerald-400/40 flex items-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+              <Crown className="w-[clamp(0.875rem,3.8cqw,1rem)] h-[clamp(0.875rem,3.8cqw,1rem)] text-emerald-400" />
+              <span className="text-[clamp(0.625rem,2.8cqw,0.75rem)] font-serif tracking-widest uppercase text-emerald-200/90">{CONTENT[lang].creator.badge}</span>
             </div>
-            <Compass className="w-8 h-8 text-emerald-300/60 drop-shadow-[0_0_10px_rgba(6,78,59,0.5)]" />
+            <Compass className="w-[clamp(1.6rem,7.5cqw,2.1rem)] h-[clamp(1.6rem,7.5cqw,2.1rem)] text-emerald-300/60 drop-shadow-[0_0_10px_rgba(6,78,59,0.5)]" />
           </div>
 
           <div className="text-center pb-2">
             <h2 className="flex flex-col items-center justify-center mb-2 drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
-              <span className="text-2xl sm:text-3xl font-sans font-bold uppercase tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-emerald-100 via-white to-emerald-200 mb-1">
+              <span className="text-[clamp(1.45rem,7.5cqw,2.05rem)] leading-tight font-sans font-bold uppercase tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-emerald-100 via-white to-emerald-200 mb-1">
                 {CONTENT[lang].creator.name1}
               </span>
-              <span className="text-2xl sm:text-3xl font-sans font-bold uppercase tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-emerald-100 via-white to-emerald-200">
+              <span className="text-[clamp(1.45rem,7.5cqw,2.05rem)] leading-tight font-sans font-bold uppercase tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-emerald-100 via-white to-emerald-200">
                 {CONTENT[lang].creator.name2}
               </span>
             </h2>
             <div className="flex flex-col items-center gap-3 mt-3">
-              <p className="font-serif text-[11px] text-emerald-100/70 italic tracking-wider max-w-[80%] mx-auto">
+              <p className="font-serif text-[clamp(0.6875rem,3.2cqw,0.85rem)] text-emerald-100/70 italic tracking-wider max-w-[80%] mx-auto">
                 "{CONTENT[lang].creator.quote1} {CONTENT[lang].creator.quote2}"
               </p>
               
               {/* ПЛАШКА "Организатор туров | Цифровой психолог" В ОДНУ СТРОКУ */}
-              <div className="flex items-center justify-center gap-1.5 sm:gap-2 bg-black/50 backdrop-blur-md px-3 sm:px-4 py-2 rounded-full border border-emerald-400/40 mt-1 shadow-[0_0_15px_rgba(0,0,0,0.5)] w-max mx-auto">
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2 bg-black/50 backdrop-blur-md px-[clamp(0.65rem,3cqw,1rem)] py-[clamp(0.375rem,1.8cqw,0.5rem)] rounded-full border border-emerald-400/40 mt-1 shadow-[0_0_15px_rgba(0,0,0,0.5)] w-max mx-auto">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)] shrink-0"></span>
-                <span className="text-[7.5px] sm:text-[8px] font-bold uppercase tracking-[0.1em] text-emerald-200/90 leading-tight text-center whitespace-nowrap">
+                <span className="text-[clamp(0.47rem,2.2cqw,0.6rem)] font-bold uppercase tracking-[0.1em] text-emerald-200/90 leading-tight text-center whitespace-nowrap">
                   {CONTENT[lang].creator.role} 
                   <span className="text-emerald-500/50 mx-1 sm:mx-1.5 text-[9px] font-light">|</span> 
                   {CONTENT[lang].creator.status}
@@ -452,7 +452,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
       </div>
 
       {/* ОБРАТНАЯ СТОРОНА (GlassOS / Vertical Left Dock) */}
-      <div className="absolute inset-0 w-full h-full card-backface-hidden rounded-[2.5rem] shadow-[0_20px_50px_rgba(2,26,22,0.6)] overflow-hidden bg-[#021a16] flex flex-row p-4 gap-4 text-white border border-[#15816b]/40" style={{ transform: 'rotateY(180deg)' }}>
+      <div className="absolute inset-0 w-full h-full card-backface-hidden rounded-[2.5rem] shadow-[0_20px_50px_rgba(2,26,22,0.6)] overflow-hidden bg-[#021a16] flex flex-row p-[clamp(0.75rem,3.5cqw,1.1rem)] gap-[clamp(0.65rem,3cqw,1rem)] text-white border border-[#15816b]/40" style={{ transform: 'rotateY(180deg)' }}>
         
         {/* === ГЛУБОКИЙ ШЕЛКОВЫЙ ФОН (В точности как на фото: лоск и дорогой изумруд) === */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[2.5rem] z-0">
@@ -474,13 +474,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
         {/* === ЛЕВАЯ ПАНЕЛЬ (DOCK) === */}
         <div 
-          className="relative z-50 flex flex-col items-center justify-between bg-[#021a12]/90 sm:backdrop-blur-xl py-3 px-2 rounded-[2rem] border border-emerald-500/30 shadow-[0_10px_40px_rgba(6,78,59,0.5)] w-[3.5rem] shrink-0 no-tilt cursor-default"
+          className="relative z-50 flex flex-col items-center justify-between bg-[#021a12]/90 sm:backdrop-blur-xl py-[clamp(0.5rem,2.4cqw,0.75rem)] px-[clamp(0.35rem,1.5cqw,0.5rem)] rounded-[2rem] border border-emerald-500/30 shadow-[0_10px_40px_rgba(6,78,59,0.5)] w-[clamp(2.85rem,12.5cqw,3.5rem)] shrink-0 no-tilt cursor-default"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Световой шар */}
           <div className="absolute left-1/2 -translate-x-1/2 w-6 h-6 bg-emerald-500/40 rounded-full blur-[6px] shadow-[0_0_15px_rgba(16,185,129,0.6)] pointer-events-none z-0" style={{ animation: 'scan-vertical 4s ease-in-out infinite' }}></div>
 
-          <div className="flex flex-col gap-2 sm:gap-2.5 w-full items-center relative z-10">
+          <div className="flex flex-col gap-[clamp(0.2rem,1.2cqw,0.5rem)] w-full items-center relative z-10">
             {[
               { id: 'profile', icon: UserCircle2 },
               { id: 'nano', icon: Brain },
@@ -503,9 +503,9 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <button 
                   key={item.id}
                   onClick={() => setView(item.id)}
-                  className={`relative p-2 sm:p-2.5 rounded-full transition-all duration-300 flex items-center justify-center w-full ${view === item.id ? activeBg : inactiveBg}`}
+                  className={`relative p-[clamp(0.35rem,1.7cqw,0.6rem)] rounded-full transition-all duration-300 flex items-center justify-center w-full ${view === item.id ? activeBg : inactiveBg}`}
                 >
-                  <item.icon className="w-5 h-5" />
+                  <item.icon className="w-[clamp(1rem,4.5cqw,1.25rem)] h-[clamp(1rem,4.5cqw,1.25rem)]" />
                 </button>
               );
             })}
@@ -515,9 +515,9 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
             <div className="w-5 h-[1px] bg-emerald-900/60"></div>
             <button 
               onClick={() => setView('reviews')}
-              className={`p-2 sm:p-2.5 w-full rounded-full transition-all duration-300 flex items-center justify-center ${view === 'reviews' ? 'bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.6)] scale-110' : 'text-emerald-400/60 hover:text-emerald-200 hover:bg-emerald-900/40'}`}
+              className={`p-[clamp(0.35rem,1.7cqw,0.6rem)] w-full rounded-full transition-all duration-300 flex items-center justify-center ${view === 'reviews' ? 'bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.6)] scale-110' : 'text-emerald-400/60 hover:text-emerald-200 hover:bg-emerald-900/40'}`}
             >
-              <Star className="w-5 h-5" />
+              <Star className="w-[clamp(1rem,4.5cqw,1.25rem)] h-[clamp(1rem,4.5cqw,1.25rem)]" />
             </button>
           </div>
         </div>
@@ -551,13 +551,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
               <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <UserCircle2 className="w-4 h-4 text-emerald-300" />
               </div>
-              <h3 className="text-[1.1rem] leading-tight font-serif font-light text-emerald-100 tracking-wider mb-2.5">{CONTENT[lang].views.profile.title}</h3>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)]">
-                <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+              <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider mb-2.5">{CONTENT[lang].views.profile.title}</h3>
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)]">
+                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.profile.desc}
                 </p>
               </div>
-              <a href={CONTENT[lang].creator.websiteLink} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="no-tilt mt-3 bg-gradient-to-r from-emerald-950 to-black border border-emerald-500/50 hover:border-emerald-400/60 text-emerald-200 text-[10px] uppercase tracking-[0.2em] py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(0,0,0,0.5)] w-fit mx-auto group shrink-0">
+              <a href={CONTENT[lang].creator.websiteLink} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="no-tilt mt-3 bg-gradient-to-r from-emerald-950 to-black border border-emerald-500/50 hover:border-emerald-400/60 text-emerald-200 text-[clamp(0.6rem,2.5cqw,0.72rem)] uppercase tracking-[0.2em] py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(0,0,0,0.5)] w-fit mx-auto group shrink-0">
                  <Globe className="w-3.5 h-3.5 text-emerald-400 group-hover:animate-pulse" />
                  {CONTENT[lang].creator.websiteText}
               </a>
@@ -569,7 +569,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <Brain className="w-4 h-4 text-emerald-300" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[1.05rem] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.nano.title}</h3>
+                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.nano.title}</h3>
                 {/* БЕЙДЖ ВРЕМЕНИ ТЕПЕРЬ ПОД ЗАГОЛОВКОМ */}
                 {CONTENT[lang].views.nano.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-emerald-300 bg-emerald-900/50 border border-emerald-400/30 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(6,78,59,0.5)]">
@@ -577,8 +577,8 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.nano.desc}
                 </p>
                 <div className="pt-2.5 border-t border-emerald-500/20 flex items-center justify-between shrink-0">
@@ -596,15 +596,15 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <Zap className="w-4 h-4 text-emerald-300" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[1.05rem] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.pro.title}</h3>
+                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.pro.title}</h3>
                 {CONTENT[lang].views.pro.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-emerald-300 bg-emerald-900/50 border border-emerald-400/30 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(6,78,59,0.5)]">
                     {CONTENT[lang].views.pro.duration}
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.pro.desc}
                 </p>
                 <div className="pt-2.5 border-t border-emerald-500/20 flex items-center justify-between shrink-0">
@@ -622,15 +622,15 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <Heart className="w-4 h-4 text-emerald-300" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[1.05rem] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.ultra.title}</h3>
+                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.ultra.title}</h3>
                 {CONTENT[lang].views.ultra.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-emerald-300 bg-emerald-900/50 border border-emerald-400/30 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(6,78,59,0.5)]">
                     {CONTENT[lang].views.ultra.duration}
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.ultra.desc}
                 </p>
                 <div className="pt-2.5 border-t border-emerald-500/20 flex items-center justify-between shrink-0">
@@ -648,15 +648,15 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <CalendarDays className="w-4 h-4 text-emerald-300" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[1.05rem] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.calendar.title}</h3>
+                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.calendar.title}</h3>
                 {CONTENT[lang].views.calendar.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-emerald-300 bg-emerald-900/50 border border-emerald-400/30 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(6,78,59,0.5)]">
                     {CONTENT[lang].views.calendar.duration}
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.calendar.desc}
                 </p>
                 <div className="pt-2.5 border-t border-emerald-500/20 flex items-center justify-between shrink-0">
@@ -674,15 +674,15 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <Award className="w-4 h-4 text-yellow-400" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[1.05rem] leading-tight font-serif font-light text-yellow-100 tracking-wider">{CONTENT[lang].views.mentoring.title}</h3>
+                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-yellow-100 tracking-wider">{CONTENT[lang].views.mentoring.title}</h3>
                 {CONTENT[lang].views.mentoring.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-yellow-300 bg-yellow-900/40 border border-yellow-500/40 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(234,179,8,0.3)]">
                     {CONTENT[lang].views.mentoring.duration}
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-yellow-950/30 sm:backdrop-blur-md p-3.5 rounded-2xl border border-yellow-500/30 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[11px] text-yellow-100/80 leading-relaxed whitespace-pre-line">
+              <div className="bg-gradient-to-br from-black/60 to-yellow-950/30 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-yellow-500/30 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-yellow-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.mentoring.desc}
                 </p>
                 <div className="pt-2.5 border-t border-yellow-500/20 flex items-center justify-between shrink-0">
@@ -700,15 +700,15 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <Plane className="w-4 h-4 text-emerald-300" />
               </div>
               <div className="flex flex-col items-start gap-1 mb-2.5 shrink-0">
-                <h3 className="text-[1.05rem] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.tech.title}</h3>
+                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.tech.title}</h3>
                 {CONTENT[lang].views.tech.duration && (
                   <span className="text-[8px] uppercase tracking-widest text-emerald-300 bg-emerald-900/50 border border-emerald-400/30 px-2 py-0.5 rounded-md whitespace-nowrap shadow-[0_0_10px_rgba(6,78,59,0.5)]">
                     {CONTENT[lang].views.tech.duration}
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
-                <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.tech.desc}
                 </p>
                 <div className="pt-2.5 border-t border-emerald-500/20 flex items-center justify-between shrink-0">
@@ -725,9 +725,9 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
               <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center mb-2 shadow-[0_0_15px_rgba(6,78,59,0.3)] shrink-0">
                 <Gift className="w-4 h-4 text-emerald-300 animate-bounce" />
               </div>
-              <h3 className="text-[1.1rem] leading-tight font-serif font-light text-emerald-100 tracking-wider mb-2.5">{CONTENT[lang].leadMagnet.title}</h3>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] mb-4">
-                <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
+              <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider mb-2.5">{CONTENT[lang].leadMagnet.title}</h3>
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] mb-4">
+                <p className="font-serif text-[clamp(0.6875rem,3.1cqw,0.825rem)] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].leadMagnet.description}
                 </p>
               </div>
@@ -746,13 +746,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <div className="w-8 h-8 rounded-full bg-emerald-900/30 border border-emerald-400/40 flex items-center justify-center shadow-[0_0_15px_rgba(6,78,59,0.3)]">
                   <Star className="w-4 h-4 text-emerald-300" />
                 </div>
-                <h3 className="text-[1.1rem] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.reviewsTitle}</h3>
+                <h3 className="text-[clamp(1rem,5cqw,1.3rem)] leading-tight font-serif font-light text-emerald-100 tracking-wider">{CONTENT[lang].views.reviewsTitle}</h3>
               </div>
               
               <div className="flex-1 overflow-y-auto hide-scrollbar flex flex-col gap-2.5 pb-10 pr-1 mask-image-bottom">
                 
                 {/* Отзыв 1: Виктория */}
-                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
+                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
                   <div className="flex justify-between items-center mb-1.5 px-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] text-emerald-200/90 font-medium">{CONTENT[lang].views.reviews[0].name}</span>
@@ -772,7 +772,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 </div>
 
                 {/* Отзыв 2: Алексей */}
-                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
+                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
                   <div className="flex justify-between items-center mb-1.5 px-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] text-emerald-200/90 font-medium">{CONTENT[lang].views.reviews[1].name}</span>
@@ -792,7 +792,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 </div>
 
                 {/* Отзыв 3: Мария */}
-                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
+                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-[clamp(0.7rem,3.2cqw,0.95rem)] rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
                   <div className="flex justify-between items-center mb-1.5 px-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] text-emerald-200/90 font-medium">{CONTENT[lang].views.reviews[2].name}</span>
@@ -822,7 +822,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
               className="mt-3 w-full no-tilt cursor-default relative z-20 flex flex-col gap-2 shrink-0"
               onClick={(e) => e.stopPropagation()}
             >
-              <a href={CONTENT[lang].views[view]?.actionLink || CONTENT[lang].creator.actionLink} className="w-full bg-gradient-to-r from-[#064e3b] to-black sm:backdrop-blur-md text-emerald-100 font-serif text-[7px] sm:text-[9px] uppercase tracking-normal sm:tracking-[0.1em] py-3.5 sm:py-4 px-1.5 sm:px-2 rounded-2xl flex items-center justify-center gap-1 sm:gap-1.5 hover:from-[#047857] transition-all shadow-[0_0_25px_rgba(6,78,59,0.3)] border border-emerald-500/40 group active:scale-95 whitespace-nowrap overflow-hidden">
+              <a href={CONTENT[lang].views[view]?.actionLink || CONTENT[lang].creator.actionLink} className="w-full bg-gradient-to-r from-[#064e3b] to-black sm:backdrop-blur-md text-emerald-100 font-serif text-[clamp(0.5rem,2.4cqw,0.65rem)] uppercase tracking-normal sm:tracking-[0.1em] py-[clamp(0.75rem,3.2cqw,1rem)] px-1.5 sm:px-2 rounded-2xl flex items-center justify-center gap-1 sm:gap-1.5 hover:from-[#047857] transition-all shadow-[0_0_25px_rgba(6,78,59,0.3)] border border-emerald-500/40 group active:scale-95 whitespace-nowrap overflow-hidden">
                 <Crown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 group-hover:scale-110 transition-transform shrink-0" />
                 <span className="truncate">{CONTENT[lang].views[view]?.actionText || CONTENT[lang].creator.actionText} &rarr;</span>
               </a>
@@ -1231,7 +1231,7 @@ const App = () => {
   };
 
   return (
-    <div translate="no" className="notranslate fixed inset-0 w-full h-full bg-neutral-950 flex flex-col font-sans select-none transition-all duration-500 overflow-hidden justify-center items-center p-4 sm:p-8">
+    <div translate="no" className="notranslate fixed inset-0 w-full h-full bg-neutral-950 flex flex-col font-sans select-none transition-all duration-500 overflow-hidden justify-center items-center px-3 pt-10 pb-16 sm:px-8 sm:pt-12 sm:pb-20">
       {/* Вставляем глобальные стили */}
       <style>{globalStyles}</style>
 
@@ -1262,12 +1262,12 @@ const App = () => {
 
       {/* КОНТЕЙНЕР ВИЗИТКИ (3D Сцена с ограничением высоты для мобилок) */}
       <div 
-        className="w-full flex justify-center relative z-40 items-center"
+        className="flex-1 w-full flex justify-center relative z-40 items-center min-h-0"
       >
         <div 
           ref={cardRef}
-          className="relative z-10 w-full aspect-[1/1.6] sm:aspect-[1/1.5] cursor-pointer group animate-float touch-none"
-          style={{ perspective: '1500px', maxWidth: 'min(22rem, 85vw, 55vh)' }}
+          className="relative z-10 w-full aspect-[1/1.6] sm:aspect-[1/1.5] cursor-pointer group animate-float touch-none @container"
+          style={{ perspective: '1500px', maxWidth: 'min(26rem, 94vw, 52dvh)' }}
           onClick={handleFlip}
           onMouseMove={handlePointerMove}
           onMouseLeave={handlePointerLeave}
@@ -1311,11 +1311,11 @@ const App = () => {
             >
               {/* Дополнительное мощное свечение для мобилок */}
               <div 
-                className="absolute inset-0 rounded-[2.5rem] pointer-events-none sm:hidden card-backface-hidden" 
+                className="absolute inset-0 rounded-[2.5rem] pointer-events-none card-backface-hidden" 
                 style={{ boxShadow: `0 0 60px ${getGlowColor()}` }} 
               />
               <div 
-                className="absolute inset-0 rounded-[2.5rem] pointer-events-none sm:hidden card-backface-hidden" 
+                className="absolute inset-0 rounded-[2.5rem] pointer-events-none card-backface-hidden" 
                 style={{ transform: 'rotateY(180deg)', boxShadow: `0 0 60px ${getGlowColor()}` }} 
               />
 
@@ -1372,7 +1372,7 @@ const App = () => {
       </div>
 
       {/* === ПАНЕЛЬ С КНОПКАМИ (Центрированная внизу, на десктопе опущена ниже) === */}
-      <div className="fixed bottom-10 sm:bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-6">
+      <div className="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-6">
 
         {/* СКРЫТЫЙ HTML5 АУДИО ПЛЕЕР (Самый надежный метод для всех устройств) */}
         <audio
