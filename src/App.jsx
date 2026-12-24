@@ -338,6 +338,12 @@ const globalStyles = `
 // ==========================================
 
 const BurnRevealImage = ({ src, className, style, imgClassName = "", burnColor = "emerald", startBurn = true, children }) => {
+  const [burnFinished, setBurnFinished] = useState(false);
+
+  useEffect(() => {
+    setBurnFinished(false);
+  }, [src, startBurn]);
+
   // Цветовые темы огня (c1 - пепел/край, c2 - основной огонь, c3 - яркая вспышка)
   const themes = {
     default: { c1: 'rgba(220, 38, 38, 0.9)', c2: 'rgba(250, 150, 0, 1)', c3: 'rgba(255, 220, 50, 0.8)' },
@@ -357,7 +363,7 @@ const BurnRevealImage = ({ src, className, style, imgClassName = "", burnColor =
         {children}
       </div>
       {/* 2. Эффект линии огня и тлеющего края с кастомными цветами */}
-      {startBurn && (
+      {startBurn && !burnFinished && (
         <div 
           className="absolute inset-0 burn-fire-edge rounded-[2.5rem]" 
           style={{
@@ -365,6 +371,7 @@ const BurnRevealImage = ({ src, className, style, imgClassName = "", burnColor =
             '--burn-c2': t.c2,
             '--burn-c3': t.c3,
           }}
+          onAnimationEnd={() => setBurnFinished(true)}
         />
       )}
     </div>
@@ -392,9 +399,9 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
         
         {/* === ЭФФЕКТ ШЕЛКА (Виден 1 секунду до проявления фото) === */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#021a16] via-[#0a4a3e]/80 to-[#010e0b]"></div>
-        <div className="absolute -top-[10%] -left-[20%] w-[80%] h-[130%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#15816b]/40 via-[#0a4a3e]/20 to-transparent blur-[45px] transform rotate-[15deg]"></div>
-        <div className="absolute -top-[20%] left-[30%] w-[40%] h-[150%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#24ad91]/25 via-[#15816b]/10 to-transparent blur-[30px] transform rotate-[25deg]"></div>
-        <div className="absolute top-[10%] -right-[10%] w-[70%] h-[120%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#15816b]/30 via-[#0a4a3e]/10 to-transparent blur-[50px] transform -rotate-[15deg]"></div>
+        <div className="absolute -top-[10%] -left-[20%] w-[80%] h-[130%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#15816b]/40 via-[#0a4a3e]/20 to-transparent sm:blur-[45px] transform rotate-[15deg]"></div>
+        <div className="absolute -top-[20%] left-[30%] w-[40%] h-[150%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#24ad91]/25 via-[#15816b]/10 to-transparent sm:blur-[30px] transform rotate-[25deg]"></div>
+        <div className="absolute top-[10%] -right-[10%] w-[70%] h-[120%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#15816b]/30 via-[#0a4a3e]/10 to-transparent sm:blur-[50px] transform -rotate-[15deg]"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#010e0b]/90 via-transparent to-[#010e0b]/60"></div>
         
         {/* ТЕМНЫЙ ПОЛУПРОЗРАЧНЫЙ ГРАДИЕНТ (Лежит под фото) */}
@@ -453,13 +460,13 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
           <div className="absolute inset-0 bg-gradient-to-br from-[#021a16] via-[#0a4a3e]/80 to-[#010e0b]"></div>
           
           {/* Широкая левая шелковая волна */}
-          <div className="absolute -top-[10%] -left-[20%] w-[80%] h-[130%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#15816b]/50 via-[#0a4a3e]/20 to-transparent blur-[45px] transform rotate-[15deg]"></div>
+          <div className="absolute -top-[10%] -left-[20%] w-[80%] h-[130%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#15816b]/50 via-[#0a4a3e]/20 to-transparent sm:blur-[45px] transform rotate-[15deg]"></div>
           
           {/* Узкий яркий блик по центру (складка шелка) */}
-          <div className="absolute -top-[20%] left-[30%] w-[40%] h-[150%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#2bb09a]/30 via-[#15816b]/15 to-transparent blur-[30px] transform rotate-[25deg] animate-pulse" style={{ animationDuration: '4s' }}></div>
+          <div className="absolute -top-[20%] left-[30%] w-[40%] h-[150%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#2bb09a]/30 via-[#15816b]/15 to-transparent sm:blur-[30px] transform rotate-[25deg] sm:animate-pulse" style={{ animationDuration: '4s' }}></div>
           
           {/* Правая мягкая волна */}
-          <div className="absolute top-[10%] -right-[10%] w-[70%] h-[120%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#15816b]/40 via-[#0a4a3e]/10 to-transparent blur-[50px] transform -rotate-[15deg]"></div>
+          <div className="absolute top-[10%] -right-[10%] w-[70%] h-[120%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#15816b]/40 via-[#0a4a3e]/10 to-transparent sm:blur-[50px] transform -rotate-[15deg]"></div>
           
           {/* Затемнение по краям для объема ткани */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#010e0b] via-transparent to-[#010e0b]/70 opacity-90"></div>
@@ -467,7 +474,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
 
         {/* === ЛЕВАЯ ПАНЕЛЬ (DOCK) === */}
         <div 
-          className="relative z-50 flex flex-col items-center justify-between bg-[#021a12]/90 backdrop-blur-xl py-3 px-2 rounded-[2rem] border border-emerald-500/30 shadow-[0_10px_40px_rgba(6,78,59,0.5)] w-[3.5rem] shrink-0 no-tilt cursor-default"
+          className="relative z-50 flex flex-col items-center justify-between bg-[#021a12]/90 sm:backdrop-blur-xl py-3 px-2 rounded-[2rem] border border-emerald-500/30 shadow-[0_10px_40px_rgba(6,78,59,0.5)] w-[3.5rem] shrink-0 no-tilt cursor-default"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Световой шар */}
@@ -545,7 +552,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <UserCircle2 className="w-4 h-4 text-emerald-300" />
               </div>
               <h3 className="text-[1.1rem] leading-tight font-serif font-light text-emerald-100 tracking-wider mb-2.5">{CONTENT[lang].views.profile.title}</h3>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)]">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)]">
                 <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.profile.desc}
                 </p>
@@ -570,7 +577,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
                 <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.nano.desc}
                 </p>
@@ -596,7 +603,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
                 <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.pro.desc}
                 </p>
@@ -622,7 +629,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
                 <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.ultra.desc}
                 </p>
@@ -648,7 +655,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
                 <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.calendar.desc}
                 </p>
@@ -674,7 +681,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-yellow-950/30 backdrop-blur-md p-3.5 rounded-2xl border border-yellow-500/30 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+              <div className="bg-gradient-to-br from-black/60 to-yellow-950/30 sm:backdrop-blur-md p-3.5 rounded-2xl border border-yellow-500/30 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
                 <p className="font-serif text-[11px] text-yellow-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.mentoring.desc}
                 </p>
@@ -700,7 +707,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                   </span>
                 )}
               </div>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] flex flex-col gap-3 min-h-0 overflow-y-auto hide-scrollbar">
                 <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].views.tech.desc}
                 </p>
@@ -719,7 +726,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 <Gift className="w-4 h-4 text-emerald-300 animate-bounce" />
               </div>
               <h3 className="text-[1.1rem] leading-tight font-serif font-light text-emerald-100 tracking-wider mb-2.5">{CONTENT[lang].leadMagnet.title}</h3>
-              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] mb-4">
+              <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3.5 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] mb-4">
                 <p className="font-serif text-[11px] text-emerald-100/80 leading-relaxed whitespace-pre-line">
                   {CONTENT[lang].leadMagnet.description}
                 </p>
@@ -745,7 +752,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
               <div className="flex-1 overflow-y-auto hide-scrollbar flex flex-col gap-2.5 pb-10 pr-1 mask-image-bottom">
                 
                 {/* Отзыв 1: Виктория */}
-                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 backdrop-blur-md p-3 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
+                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
                   <div className="flex justify-between items-center mb-1.5 px-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] text-emerald-200/90 font-medium">{CONTENT[lang].views.reviews[0].name}</span>
@@ -765,7 +772,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 </div>
 
                 {/* Отзыв 2: Алексей */}
-                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 backdrop-blur-md p-3 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
+                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
                   <div className="flex justify-between items-center mb-1.5 px-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] text-emerald-200/90 font-medium">{CONTENT[lang].views.reviews[1].name}</span>
@@ -785,7 +792,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
                 </div>
 
                 {/* Отзыв 3: Мария */}
-                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 backdrop-blur-md p-3 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
+                <div className="bg-gradient-to-br from-black/60 to-emerald-950/40 sm:backdrop-blur-md p-3 rounded-2xl border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.4)] relative shrink-0">
                   <div className="flex justify-between items-center mb-1.5 px-1">
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] text-emerald-200/90 font-medium">{CONTENT[lang].views.reviews[2].name}</span>
@@ -815,7 +822,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
               className="mt-3 w-full no-tilt cursor-default relative z-20 flex flex-col gap-2 shrink-0"
               onClick={(e) => e.stopPropagation()}
             >
-              <a href={CONTENT[lang].views[view]?.actionLink || CONTENT[lang].creator.actionLink} className="w-full bg-gradient-to-r from-[#064e3b] to-black backdrop-blur-md text-emerald-100 font-serif text-[7px] sm:text-[9px] uppercase tracking-normal sm:tracking-[0.1em] py-3.5 sm:py-4 px-1.5 sm:px-2 rounded-2xl flex items-center justify-center gap-1 sm:gap-1.5 hover:from-[#047857] transition-all shadow-[0_0_25px_rgba(6,78,59,0.3)] border border-emerald-500/40 group active:scale-95 whitespace-nowrap overflow-hidden">
+              <a href={CONTENT[lang].views[view]?.actionLink || CONTENT[lang].creator.actionLink} className="w-full bg-gradient-to-r from-[#064e3b] to-black sm:backdrop-blur-md text-emerald-100 font-serif text-[7px] sm:text-[9px] uppercase tracking-normal sm:tracking-[0.1em] py-3.5 sm:py-4 px-1.5 sm:px-2 rounded-2xl flex items-center justify-center gap-1 sm:gap-1.5 hover:from-[#047857] transition-all shadow-[0_0_25px_rgba(6,78,59,0.3)] border border-emerald-500/40 group active:scale-95 whitespace-nowrap overflow-hidden">
                 <Crown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 group-hover:scale-110 transition-transform shrink-0" />
                 <span className="truncate">{CONTENT[lang].views[view]?.actionText || CONTENT[lang].creator.actionText} &rarr;</span>
               </a>
@@ -852,6 +859,7 @@ const App = () => {
   // РЕФЫ ДЛЯ ОПТИМИЗАЦИИ (Устранение лагов от движений)
   const globalMoveRafRef = useRef(null);
   const pointerMoveRafRef = useRef(null);
+  const tiltRafRef = useRef(null);
   const bgSphere1Ref = useRef(null); // Реф для первого фонового шара
   const bgSphere2Ref = useRef(null); // Реф для второго фонового шара
 
@@ -926,12 +934,11 @@ const App = () => {
     };
 
     window.addEventListener('mousemove', handleGlobalMove, { passive: true });
-    window.addEventListener('touchmove', handleGlobalMove, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', handleGlobalMove);
-      window.removeEventListener('touchmove', handleGlobalMove);
       if (globalMoveRafRef.current) cancelAnimationFrame(globalMoveRafRef.current);
+      if (tiltRafRef.current) cancelAnimationFrame(tiltRafRef.current);
     };
   }, []);
 
@@ -942,6 +949,10 @@ const App = () => {
 
     // ФИКС СКРОЛЛА: Сбрасываем наклон, если пользователь в данный момент листает контент
     if (isScrollingRef.current) {
+      if (tiltRafRef.current) {
+        cancelAnimationFrame(tiltRafRef.current);
+        tiltRafRef.current = null;
+      }
       setRotate({ x: 0, y: 0 });
       setGlare(prev => ({ ...prev, opacity: 0 }));
       return;
@@ -949,6 +960,10 @@ const App = () => {
 
     // БЛОКИРОВКА 3D ДВИЖЕНИЯ В РАЗДЕЛЕ "ПОДАРОК"
     if (view === 'lead') {
+      if (tiltRafRef.current) {
+        cancelAnimationFrame(tiltRafRef.current);
+        tiltRafRef.current = null;
+      }
       setRotate({ x: 0, y: 0 });
       setGlare(prev => ({ ...prev, opacity: 0 }));
       return;
@@ -956,37 +971,51 @@ const App = () => {
     
     // Исключение для интерактивных зон (чтобы удобно было читать и нажимать)
     if (e.target.closest('.no-tilt')) {
+      if (tiltRafRef.current) {
+        cancelAnimationFrame(tiltRafRef.current);
+        tiltRafRef.current = null;
+      }
       setRotate({ x: 0, y: 0 });
       setGlare(prev => ({ ...prev, opacity: 0 }));
       return;
     }
     
-    const rect = cardRef.current.getBoundingClientRect();
-    
     // Поддержка как мыши, так и тач-событий
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const clientX = e.touches ? e.touches[0]?.clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0]?.clientY : e.clientY;
+    if (clientX == null || clientY == null) return;
 
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-    
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    
-    // Максимальный угол наклона увеличен с 15 до 25 градусов для большей подвижности
-    const rotateX = ((y - centerY) / centerY) * -25;
-    const rotateY = ((x - centerX) / centerX) * 25;
-    
-    // Вычисляем позицию блика (в процентах)
-    const glareX = (x / rect.width) * 100;
-    const glareY = (y / rect.height) * 100;
-    
-    setRotate({ x: rotateX, y: rotateY });
-    setGlare({ x: glareX, y: glareY, opacity: 1 });
+    if (tiltRafRef.current) cancelAnimationFrame(tiltRafRef.current);
+    tiltRafRef.current = requestAnimationFrame(() => {
+      tiltRafRef.current = null;
+      if (isFlippingRef.current || isScrollingRef.current || !cardRef.current) return;
+
+      const rect = cardRef.current.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      // Максимальный угол наклона увеличен с 15 до 25 градусов для большей подвижности
+      const rotateX = ((y - centerY) / centerY) * -25;
+      const rotateY = ((x - centerX) / centerX) * 25;
+      
+      // Вычисляем позицию блика (в процентах)
+      const glareX = (x / rect.width) * 100;
+      const glareY = (y / rect.height) * 100;
+      
+      setRotate({ x: rotateX, y: rotateY });
+      setGlare({ x: glareX, y: glareY, opacity: 1 });
+    });
   };
 
   // Сброс наклона, когда курсор уходит
   const handlePointerLeave = () => {
+    if (tiltRafRef.current) {
+      cancelAnimationFrame(tiltRafRef.current);
+      tiltRafRef.current = null;
+    }
     if (isFlippingRef.current) return;
     setRotate({ x: 0, y: 0 });
     setGlare(prev => ({ ...prev, opacity: 0 }));
@@ -1037,6 +1066,10 @@ const App = () => {
     playFlipSound();
     
     // Блокируем магнитный наклон и выравниваем карточку ровно при перевороте
+    if (tiltRafRef.current) {
+      cancelAnimationFrame(tiltRafRef.current);
+      tiltRafRef.current = null;
+    }
     isFlippingRef.current = true;
     setRotate({ x: 0, y: 0 });
     setGlare(prev => ({ ...prev, opacity: 0 }));
@@ -1046,9 +1079,10 @@ const App = () => {
 
     if (!isFlipped) {
       // Взрыв более яркой и крупной белой пыльцы
-      const newSparks = Array.from({ length: 35 }).map((_, i) => {
+      const sparkCount = typeof window !== 'undefined' && window.innerWidth < 640 ? 16 : 35;
+      const newSparks = Array.from({ length: sparkCount }).map((_, i) => {
         // Распределяем искры по кругу
-        const angle = (Math.PI * 2 * i) / 35 + (Math.random() * 0.5);
+        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() * 0.5);
         const distance = 80 + Math.random() * 100; // Мягкий стартовый разлет
         return {
           id: Date.now() + i,
@@ -1204,11 +1238,15 @@ const App = () => {
       {/* Фоновое свечение приложения (Живые сферы) */}
       <div 
         ref={bgSphere1Ref}
-        className="fixed top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none transition-transform duration-1000 ease-out"
+        className="hidden sm:block fixed top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none transition-transform duration-1000 ease-out"
       ></div>
       <div 
         ref={bgSphere2Ref}
-        className="fixed bottom-1/4 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none transition-transform duration-1000 ease-out"
+        className="hidden sm:block fixed bottom-1/4 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none transition-transform duration-1000 ease-out"
+      ></div>
+      <div
+        className="sm:hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vw] h-[150vw] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.08) 38%, transparent 70%)' }}
       ></div>
 
       {/* ТУТ МОЖНО ПОМЕНЯТЬ ЦВЕТ НАДПИСИ НАВЕРХУ: сейчас текст почти прозрачный (text-white/10).
@@ -1352,7 +1390,7 @@ const App = () => {
         <button
           type="button"
           onClick={toggleGreetingAudio}
-          className={`active:scale-90 rounded-full backdrop-blur-md border transition-all duration-300 group touch-manipulation flex items-center justify-center w-10 h-10 ${isAudioPlaying ? 'bg-emerald-900/40 border-emerald-500/50 shadow-[0_0_20px_rgba(16,185,129,0.3)]' : 'bg-white/5 border-white/10 text-white/40 hover:text-white/90 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]'}`}
+          className={`active:scale-90 rounded-full sm:backdrop-blur-md border transition-all duration-300 group touch-manipulation flex items-center justify-center w-10 h-10 ${isAudioPlaying ? 'bg-emerald-900/40 border-emerald-500/50 shadow-[0_0_20px_rgba(16,185,129,0.3)]' : 'bg-white/5 border-white/10 text-white/40 hover:text-white/90 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]'}`}
           aria-label="Голосовое приветствие"
         >
           {isAudioPlaying ? (
@@ -1375,7 +1413,7 @@ const App = () => {
             if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(15);
             setShowShare(true);
           }}
-          className="active:scale-90 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white/40 hover:text-white/90 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300 group touch-manipulation flex items-center justify-center w-10 h-10"
+          className="active:scale-90 rounded-full bg-white/5 sm:backdrop-blur-md border border-white/10 text-white/40 hover:text-white/90 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300 group touch-manipulation flex items-center justify-center w-10 h-10"
           aria-label="Поделиться"
         >
           <QrCode className="w-4 h-4 group-hover:scale-110 transition-transform" />
@@ -1389,7 +1427,7 @@ const App = () => {
             if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(15);
             handleDownloadVCard();
           }}
-          className="active:scale-90 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white/40 hover:text-white/90 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300 group touch-manipulation flex items-center justify-center w-10 h-10"
+          className="active:scale-90 rounded-full bg-white/5 sm:backdrop-blur-md border border-white/10 text-white/40 hover:text-white/90 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300 group touch-manipulation flex items-center justify-center w-10 h-10"
           aria-label="Сохранить контакт"
           title="Сохранить в контакты"
         >
@@ -1405,7 +1443,7 @@ const App = () => {
           onClick={() => setShowShare(false)}
         >
           <div 
-            className="backdrop-blur-3xl rounded-[2.5rem] p-6 sm:p-8 w-full max-w-sm flex flex-col items-center relative shadow-2xl animate-in zoom-in-95 duration-200 border" 
+            className="backdrop-blur-md sm:backdrop-blur-3xl rounded-[2.5rem] p-6 sm:p-8 w-full max-w-sm flex flex-col items-center relative shadow-2xl animate-in zoom-in-95 duration-200 border" 
             style={{ backgroundColor: getModalTheme().bg, borderColor: getModalTheme().border }}
             onClick={e => e.stopPropagation()}
           >
