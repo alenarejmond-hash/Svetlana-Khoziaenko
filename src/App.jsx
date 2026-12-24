@@ -395,7 +395,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
   return (
     <>
       {/* ЛИЦЕВАЯ СТОРОНА */}
-      <div className="absolute inset-0 w-full h-full card-backface-hidden rounded-[2.5rem] shadow-[0_20px_50px_rgba(2,26,22,0.6)] overflow-hidden bg-[#021a16] text-white flex flex-col p-6 group-hover:shadow-[0_20px_80px_rgba(2,26,22,0.8)] transition-shadow duration-700">
+      <div className="absolute inset-0 w-full h-full card-backface-hidden rounded-[2.5rem] shadow-[0_20px_50px_rgba(2,26,22,0.6)] overflow-hidden bg-[#021a16] text-white flex flex-col p-6 group-hover:shadow-[0_20px_80px_rgba(2,26,22,0.8)] transition-shadow duration-700 @container">
         
         {/* === ЭФФЕКТ ШЕЛКА (Виден 1 секунду до проявления фото) === */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#021a16] via-[#0a4a3e]/80 to-[#010e0b]"></div>
@@ -452,7 +452,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
       </div>
 
       {/* ОБРАТНАЯ СТОРОНА (GlassOS / Vertical Left Dock) */}
-      <div className="absolute inset-0 w-full h-full card-backface-hidden rounded-[2.5rem] shadow-[0_20px_50px_rgba(2,26,22,0.6)] overflow-hidden bg-[#021a16] flex flex-row p-[clamp(0.75rem,3.5cqw,1.1rem)] gap-[clamp(0.65rem,3cqw,1rem)] text-white border border-[#15816b]/40" style={{ transform: 'rotateY(180deg)' }}>
+      <div className="absolute inset-0 w-full h-full card-backface-hidden rounded-[2.5rem] shadow-[0_20px_50px_rgba(2,26,22,0.6)] overflow-hidden bg-[#021a16] flex flex-row p-[clamp(0.75rem,3.5cqw,1.1rem)] gap-[clamp(0.65rem,3cqw,1rem)] text-white border border-[#15816b]/40 @container" style={{ transform: 'rotateY(180deg)' }}>
         
         {/* === ГЛУБОКИЙ ШЕЛКОВЫЙ ФОН (В точности как на фото: лоск и дорогой изумруд) === */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[2.5rem] z-0">
@@ -1245,7 +1245,7 @@ const App = () => {
         className="hidden sm:block fixed bottom-1/4 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none transition-transform duration-1000 ease-out"
       ></div>
       <div
-        className="sm:hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150vw] h-[150vw] rounded-full pointer-events-none"
+        className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(150vw,50rem)] h-[min(150vw,50rem)] rounded-full pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.08) 38%, transparent 70%)' }}
       ></div>
 
@@ -1266,7 +1266,7 @@ const App = () => {
       >
         <div 
           ref={cardRef}
-          className="relative z-10 w-full aspect-[1/1.6] sm:aspect-[1/1.5] cursor-pointer group animate-float touch-none @container"
+          className="relative z-10 w-full aspect-[1/1.6] sm:aspect-[1/1.5] cursor-pointer group animate-float touch-none"
           style={{ perspective: '1500px', maxWidth: 'min(26rem, 94vw, 52dvh)' }}
           onClick={handleFlip}
           onMouseMove={handlePointerMove}
@@ -1309,14 +1309,13 @@ const App = () => {
               className="relative w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.4,0.2,0.2,1)] card-preserve-3d"
               style={{ transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
             >
-              {/* Дополнительное мощное свечение для мобилок */}
-              <div 
-                className="absolute inset-0 rounded-[2.5rem] pointer-events-none card-backface-hidden" 
-                style={{ boxShadow: `0 0 60px ${getGlowColor()}` }} 
+              <div
+                className="absolute inset-0 rounded-[2.5rem] pointer-events-none card-backface-hidden"
+                style={{ boxShadow: `0 0 60px ${getGlowColor()}` }}
               />
-              <div 
-                className="absolute inset-0 rounded-[2.5rem] pointer-events-none card-backface-hidden" 
-                style={{ transform: 'rotateY(180deg)', boxShadow: `0 0 60px ${getGlowColor()}` }} 
+              <div
+                className="absolute inset-0 rounded-[2.5rem] pointer-events-none card-backface-hidden"
+                style={{ transform: 'rotateY(180deg)', boxShadow: `0 0 60px ${getGlowColor()}` }}
               />
 
               {/* ПЕРЕДАЕМ ВЫБРАННЫЙ ЯЗЫК, СОСТОЯНИЕ И РЕФЫ В КАРТОЧКУ */}
