@@ -491,7 +491,7 @@ const CreatorCard = ({ lang, view, setView, isScrollingRef, scrollTimeoutRef }) 
           {/* Световой шар */}
           <div className="absolute left-1/2 -translate-x-1/2 w-6 h-6 bg-emerald-500/40 rounded-full blur-[6px] shadow-[0_0_15px_rgba(16,185,129,0.6)] pointer-events-none z-0" style={{ animation: 'scan-vertical 4s ease-in-out infinite' }}></div>
 
-          <div className="flex flex-col gap-[clamp(0.26rem,1.45cqw,0.48rem)] w-full items-center relative z-10">
+          <div className="flex flex-col gap-[clamp(0.38rem,2.1cqw,0.68rem)] w-full items-center relative z-10">
             {[
               { id: 'profile', icon: UserCircle2 },
               { id: 'nano', icon: Brain },
