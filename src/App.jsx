@@ -15,8 +15,8 @@ const CONTENT = {
   // 🇷🇺 РУССКИЙ ЯЗЫК
   ru: {
     creator: {
-      bgImage: '/bg-creator.jpg',//главное фото
-      avatar: '/avatar-creator.jpg', 
+      bgImage: '/bg-creator.webp',//главное фото
+      avatar: '/bg-creator.webp', 
       audioGreeting: '/greeting.mp3', // 🔊 Ссылка на ваш аудиофайл (можно сделать разные для RU и EN)
       badge: 'TRANSFORMATION',
       name1: 'СВЕТЛАНА',
@@ -1340,7 +1340,7 @@ const App = () => {
         <audio
           ref={audioRef}
           src={CONTENT[lang].creator.audioGreeting}
-          preload="auto"
+          preload="none"
           playsInline
           onPlay={() => setIsAudioPlaying(true)}
           onPause={() => setIsAudioPlaying(false)}

@@ -22,7 +22,16 @@ export default defineConfig({
       },
       workbox: {
         cleanupOutdatedCaches: true,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,mp3}']
+        globPatterns: ['**/*.{js,css,html,ico,svg,webp}'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/greeting\.mp3$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'audio-greeting-cache'
+            }
+          }
+        ]
       }
     })
   ],
